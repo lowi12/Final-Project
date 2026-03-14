@@ -1,9 +1,26 @@
 import { useMemo } from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts';
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  Legend,
+  LineChart,
+  Line,
+} from 'recharts';
 import { mockPrograms, mockSubjects } from '../data/mockData';
+import { useDashboardCharts } from '../hooks/useDashboardCharts';
 import './Dashboard.css';
 
 function Dashboard() {
+  const { data: chartData, loading: chartsLoading, error: chartsError, refetch } = useDashboardCharts();
+
   const stats = useMemo(() => {
     const activePrograms = mockPrograms.filter((p) => p.status === 'active').length;
     const inactivePrograms = mockPrograms.filter((p) => p.status !== 'active').length;
@@ -50,7 +67,7 @@ function Dashboard() {
     <div className="dashboard">
       <header className="dashboard-header">
         <h1>Dashboard</h1>
-        <p>Overview of programs and subject offerings</p>
+        <p>Overview of programs, subjects, enrollment, and attendance</p>
       </header>
 
       <section className="stats-grid">
@@ -77,6 +94,79 @@ function Dashboard() {
       </section>
 
       <section className="charts-section">
+        {chartsLoading && (
+          <div className="charts-loading" aria-label="Loading charts">
+            <div className="spinner" />
+            <p>Loading chart data…</p>
+          </div>
+        )}
+        {chartsError && (
+          <div className="charts-error">
+            <p>{chartsError}</p>
+            <button type="button" onClick={refetch}>
+              Retry
+            </button>
+          </div>
+        )}
+        {!chartsLoading && !chartsError && chartData && (
+          <>
+            <div className="chart-card chart-card-full">
+              <h3>Monthly Enrollment Trends</h3>
+              <ResponsiveContainer width="100%" height={280}>
+                <BarChart data={chartData.enrollmentByMonth}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="month" />
+                  <YAxis />
+                  <Tooltip />
+                  <Bar dataKey="enrollment" fill="#3b82f6" radius={[4, 4, 0, 0]} name="Enrollment" />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+            <div className="chart-card">
+              <h3>Students by Course</h3>
+              <ResponsiveContainer width="100%" height={280}>
+                <PieChart>
+                  <Pie
+                    data={chartData.studentsByCourse}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={60}
+                    outerRadius={90}
+                    paddingAngle={2}
+                    dataKey="value"
+                    label={({ name, value }) => `${name}: ${value}`}
+                  >
+                    {chartData.studentsByCourse.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip />
+                  <Legend />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+            <div className="chart-card chart-card-full">
+              <h3>Attendance Rate (School Days)</h3>
+              <ResponsiveContainer width="100%" height={280}>
+                <LineChart data={chartData.attendanceByDay}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="day" />
+                  <YAxis domain={[80, 100]} />
+                  <Tooltip />
+                  <Legend />
+                  <Line
+                    type="monotone"
+                    dataKey="rate"
+                    stroke="#22c55e"
+                    strokeWidth={2}
+                    dot={{ r: 4 }}
+                    name="Attendance %"
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </>
+        )}
         <div className="chart-card">
           <h3>Subjects per Semester/Term</h3>
           <ResponsiveContainer width="100%" height={250}>
@@ -85,7 +175,7 @@ function Dashboard() {
               <XAxis dataKey="name" />
               <YAxis />
               <Tooltip />
-              <Bar dataKey="count" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="count" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

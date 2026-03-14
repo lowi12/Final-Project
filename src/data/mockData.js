@@ -227,3 +227,46 @@ export const mockSubjects = [
     corequisites: [],
   },
 ];
+
+// Monthly enrollment trends (for Bar Chart)
+export const mockEnrollmentByMonth = [
+  { month: 'Jan', enrollment: 120 },
+  { month: 'Feb', enrollment: 145 },
+  { month: 'Mar', enrollment: 168 },
+  { month: 'Apr', enrollment: 192 },
+  { month: 'May', enrollment: 210 },
+  { month: 'Jun', enrollment: 185 },
+  { month: 'Jul', enrollment: 165 },
+  { month: 'Aug', enrollment: 230 },
+  { month: 'Sep', enrollment: 255 },
+  { month: 'Oct', enrollment: 248 },
+  { month: 'Nov', enrollment: 262 },
+  { month: 'Dec', enrollment: 240 },
+];
+
+// Students per course/program (for Pie Chart - distribution across courses)
+export const mockStudentsByCourse = [
+  { name: 'BSIT', value: 420, color: '#3b82f6' },
+  { name: 'BSCS', value: 280, color: '#8b5cf6' },
+  { name: 'DIT', value: 95, color: '#22c55e' },
+  { name: 'BSIS', value: 120, color: '#f59e0b' },
+  { name: 'Other', value: 35, color: '#64748b' },
+];
+
+// Attendance rate by school day (for Line Chart - last 14 days)
+export const mockAttendanceByDay = [
+  { day: 'Mon 1', rate: 92 },
+  { day: 'Tue 2', rate: 94 },
+  { day: 'Wed 3', rate: 91 },
+  { day: 'Thu 4', rate: 95 },
+  { day: 'Fri 5', rate: 88 },
+  { day: 'Mon 8', rate: 93 },
+  { day: 'Tue 9', rate: 96 },
+  { day: 'Wed 10', rate: 90 },
+  { day: 'Thu 11', rate: 94 },
+  { day: 'Fri 12', rate: 89 },
+  { day: 'Mon 15', rate: 97 },
+  { day: 'Tue 16', rate: 92 },
+  { day: 'Wed 17', rate: 91 },
+  { day: 'Thu 18', rate: 95 },
+];

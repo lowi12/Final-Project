@@ -229,6 +229,52 @@
   text-decoration: underline;
 }
 
+.field-error {
+  display: block;
+  color: #f87171;
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.login-error-block {
+  margin: 0 0 1rem;
+}
+
+.login-error-block .login-error {
+  margin-bottom: 0.75rem;
+}
+
+.demo-account-btn {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent, #3b82f6);
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.demo-account-btn:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.login-error {
+  color: #f87171;
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
+.login-success {
+  color: #34d399;
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
 .login-button {
   padding: 1rem;
   background: var(--accent);
@@ -251,6 +297,12 @@
 
 .login-button:active {
   transform: translateY(0);
+}
+
+.login-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .signup-link {
