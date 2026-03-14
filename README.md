@@ -1,3 +1,3 @@
-# new_front-end
+# Final_Project
 
 React + Vite front-end application.
